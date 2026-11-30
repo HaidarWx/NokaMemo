@@ -1,10 +1,10 @@
 "use client";
 import { TodoListCard } from "./TodoListCard";
-import { TodoList } from "@/data/todos";
+import { TodoDay } from "@/data/todos";
 import { TodoOverlay } from "./TodoOverlay";
 import { useState } from "react";
 interface TodoListCardProps {
-  todoList: TodoList[];
+  todoList: TodoDay[];
 }
 import { TbEditFilled } from "react-icons/tb";
 import { AiFillDelete } from "react-icons/ai";

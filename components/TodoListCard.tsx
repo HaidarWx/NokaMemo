@@ -1,11 +1,11 @@
 "use client";
-import { TodoList } from "@/data/todos";
+import { TodoDay } from "@/data/todos";
 interface TodoListCardProps {
-  todoList: TodoList;
+  todoList: TodoDay;
 }
 
 export function TodoListCard({ todoList }: TodoListCardProps) {
-  if (todoList.list.length === 0) return;
+  if (todoList.tasks.length === 0) return;
   console.log(todoList);
   return (
     <div className="bg-[#FFA6B5] h-full rounded-[5px] cursor-pointer">
@@ -18,7 +18,7 @@ export function TodoListCard({ todoList }: TodoListCardProps) {
       </div>
       {/* Content */}
       <div className="bg-[#FDEDED] m-1 p-2 gap-2 flex justify-between rounded-[5px] flex-col relative">
-        {todoList.list.map((e, i) => (
+        {todoList.tasks.map((e, i) => (
           <label
             className="relative flex items-center gap-1 cursor-pointer"
             key={i}

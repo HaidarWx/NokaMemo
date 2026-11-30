@@ -1,17 +1,17 @@
 "use client";
 import { useState } from "react";
-import { TodoList } from "@/data/todos";
+import { TodoDay } from "@/data/todos";
 import { TodoTask } from "@/data/todos";
 import { TbEditFilled } from "react-icons/tb";
 import { AiFillDelete } from "react-icons/ai";
 import { TaskOverlay } from "./TaskOverlay";
 interface Items {
-  items: TodoList[];
+  items: TodoDay[];
   selectedIndex: number;
 }
 export function TodoOverlay({ items, selectedIndex }: Items) {
   const date = items ? items[selectedIndex].date : "";
-  const taskList = items ? items[selectedIndex].list : [];
+  const taskList = items ? items[selectedIndex].tasks : [];
   const [isEditing, setIsEditing] = useState<boolean>(false);
   const [isEditingTask, setIsEditingTask] = useState<boolean>(false);
   console.log(taskList);
@@ -28,8 +28,8 @@ export function TodoOverlay({ items, selectedIndex }: Items) {
           {/* Todo List */}
           <div className="flex flex-col gap-1 flex-wrap max-h-72 overflow-y-auto pr-2">
             {taskList &&
-              taskList.map((task) => (
-                <div key={task.content}>
+              taskList.map((tasks) => (
+                <div key={tasks.content}>
                   <div className="flex gap-2">
                     <label className="relative flex items-center gap-1 select-none">
                       <input
@@ -51,7 +51,7 @@ export function TodoOverlay({ items, selectedIndex }: Items) {
                       </svg>
 
                       <span className="peer-checked:line-through text-[20px] text-[#FFA6B5] font-bold cursor-pointer">
-                        {task.content}
+                        {tasks.content}
                       </span>
                     </label>
                     {/* Delete and Edit Button */}
