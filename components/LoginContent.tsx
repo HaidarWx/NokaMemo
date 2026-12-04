@@ -105,7 +105,7 @@ export function LoginContent() {
           <div className="self-end">
             <span className="text-[#FFA6B5]">
               Dont have an accout yet?{" "}
-              <a href="#" className="font-bold">
+              <a href="/register" className="font-bold">
                 Register for free
               </a>
             </span>

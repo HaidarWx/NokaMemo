@@ -87,9 +87,12 @@ export function Navbar() {
             >
               ☰
             </button>
-            <button className="hidden md:flex bg-white p-4 px-10 font-bold text-[#FFA6B5] cursor-pointer sm">
+            <Link
+              href={"/login"}
+              className="hidden md:flex bg-white p-4 px-10 font-bold text-[#FFA6B5] cursor-pointer sm"
+            >
               Log In
-            </button>
+            </Link>
           </div>
           {/* Overlay */}
           <div
