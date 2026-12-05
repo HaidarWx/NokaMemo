@@ -2,7 +2,25 @@
 import Image from "next/image";
 import { useState } from "react";
 export function LoginContent() {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
+  /* State for show password */
   const [showPassword, setShowPassword] = useState(false);
+  /* For Error Handling */
+  const [error, setError] = useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!username || !password) {
+      setError("Semua kolom wajib diisi!");
+      return;
+    }
+
+    setError("");
+    console.log("Ready", { username, password });
+  };
   return (
     <div className="flex flex-col items-center md:flex-row gap-2 justify-center">
       <div className="flex flex-col md:gap-4 rounded-[5px] bg-[#FDEDED] w-full p-10 ">
@@ -37,13 +55,14 @@ export function LoginContent() {
             </h1>
           </div>
           {/* Form */}
-          <div className="flex flex-col gap-2">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-2">
             <div className="flex flex-col">
               <label className="text-[#FFA6B5] text-base text-[21px]">
                 Username
               </label>
               <input
                 type="text"
+                onChange={(e) => setUsername(e.target.value)}
                 className="bg-white text-[#FFA6B5] placeholder-[#FFA6B5]/50 w-full font-bold text-base md:text-[18px] px-3 py-2 rounded-[5px] border-2 border-[#FFA6B5] focus:outline-none focus:ring-2 focus:ring-[#FFA6B5]/40"
                 placeholder="Username"
               />
@@ -55,6 +74,7 @@ export function LoginContent() {
               <div className="relative w-full">
                 <input
                   type={showPassword ? "text" : "password"}
+                  onChange={(e) => setPassword(e.target.value)}
                   className="bg-white text-[#FFA6B5] placeholder-[#FFA6B5]/50 w-full font-bold text-base md:text-[18px] px-3 py-2 rounded-[5px] border-2 border-[#FFA6B5] focus:outline-none focus:ring-2 focus:ring-[#FFA6B5]/40"
                   placeholder="Password"
                 />
@@ -94,13 +114,21 @@ export function LoginContent() {
                 </button>
               </div>
             </div>
-          </div>
+            {error && (
+              <p className="text-red-500 text-sm font-bold text-center">
+                {error}
+              </p>
+            )}
+            <button
+              type="submit"
+              className="text-[#ffff] text-[20px] font-bold  px-6 py-2 cursor-pointer bg-[#FFA6B5] rounded-[5px] border-4 border-[#ffff]"
+            >
+              Sign in
+            </button>
+          </form>
         </div>
         {/* Button */}
         <div className="flex flex-col md:gap-5">
-          <button className="text-[#ffff] text-[20px] font-bold  px-6 py-2 cursor-pointer bg-[#FFA6B5] rounded-[5px] border-4 border-[#ffff]">
-            Sign in
-          </button>
           {/* Register */}
           <div className="self-end">
             <span className="text-[#FFA6B5]">
