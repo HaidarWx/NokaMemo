@@ -1,9 +1,10 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
+import { createClient } from "@/lib/supabase/client";
 export function RegisterContent() {
-  /* For input user username and password */
-  const [username, setUsername] = useState("");
+  /* For input user email and password */
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
@@ -13,14 +14,17 @@ export function RegisterContent() {
 
   /* State for error */
   const [error, setError] = useState("");
-
+  const [success, setSuccess] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   /* for checking password */
   const isMisMatch = confirmPassword.length > 0 && password !== confirmPassword;
-  const isLengthMatch = password.length < 8 ? false : true;
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
 
-    if (!username || !password || !confirmPassword) {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError("");
+    setSuccess("");
+
+    if (!email || !password || !confirmPassword) {
       setError("Semua kolom wajib diisi!");
       return;
     }
@@ -30,13 +34,33 @@ export function RegisterContent() {
       return;
     }
 
-    if (!isLengthMatch) {
+    if (password.length < 8) {
       setError("Password harus minimal 8 karakter!");
       return;
     }
 
+    setIsSubmitting(true);
+    /* Register to AUTH SUPABASE !!!! */
+    try {
+      const supabase = createClient();
+      const { error: signUpError } = await supabase.auth.signUp({
+        email,
+        password,
+      });
+
+      if (signUpError) {
+        setError(signUpError.message);
+        return;
+      }
+      setSuccess("Pendaftaran berhasil. Cek email untuk konfirmasi.");
+    } catch {
+      setError("Gagal terhubung ke Supabase. Coba lagi.");
+    } finally {
+      setIsSubmitting(false);
+    }
+
     setError("");
-    console.log("Ready", { username, password });
+    setIsSubmitting(false);
   };
   return (
     <div className="flex flex-col items-center md:flex-row gap-2 justify-center">
@@ -73,17 +97,17 @@ export function RegisterContent() {
           </div>
           {/* Form */}
           <form onSubmit={handleSubmit} className="flex flex-col gap-2">
-            {/* Username */}
+            {/* email */}
             <div className="flex flex-col">
               <label className="text-[#FFA6B5] text-base text-[21px]">
-                Username
+                Email
               </label>
               <input
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 className="bg-white text-[#FFA6B5] placeholder-[#FFA6B5]/50 w-full font-bold text-base md:text-[18px] px-3 py-2 rounded-[5px] border-2 border-[#FFA6B5] focus:outline-none focus:ring-2 focus:ring-[#FFA6B5]/40"
-                placeholder="Username"
+                placeholder="Email"
               />
             </div>
             {/* Password */}
@@ -190,9 +214,14 @@ export function RegisterContent() {
                 {error}
               </p>
             )}
+            {success && (
+              <p className="text-green-500 text-sm font-bold text-center">
+                {success}
+              </p>
+            )}
             <button
               type="submit"
-              /* disabled={isMisMatch} */
+              disabled={isSubmitting}
               className="text-[#ffff] text-[20px] font-bold  px-6 py-2 cursor-pointer bg-[#FFA6B5] rounded-[5px] border-4 border-[#ffff]"
             >
               Register
