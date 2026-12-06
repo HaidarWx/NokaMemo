@@ -1,8 +1,11 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+
 export function LoginContent() {
+  const router = useRouter();
   /* Input User */
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -41,6 +44,7 @@ export function LoginContent() {
         setSuccess(
           `Login berhasil sebagai ${user.email}, silahkan kembali ke halaman utama`,
         );
+        router.push("/");
       }
     } catch {
       setError("Terjadi kesalahan. Coba lagi.");
