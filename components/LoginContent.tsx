@@ -1,25 +1,53 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
+import { createClient } from "@/lib/supabase/client";
 export function LoginContent() {
-  const [username, setUsername] = useState("");
+  /* Input User */
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  /* State for show password */
+  /* State for showing password */
   const [showPassword, setShowPassword] = useState(false);
+
   /* For Error Handling */
   const [error, setError] = useState("");
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [success, setSuccess] = useState("");
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError("");
 
-    if (!username || !password) {
+    if (!email || !password) {
       setError("Semua kolom wajib diisi!");
       return;
     }
+    setIsSubmitting(true);
+    try {
+      const supabase = createClient();
+      const {
+        data: { user },
+        error: signInError,
+      } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
 
-    setError("");
-    console.log("Ready", { username, password });
+      if (signInError) {
+        setError(signInError.message);
+        return;
+      }
+      if (user) {
+        setSuccess(
+          `Login berhasil sebagai ${user.email}, silahkan kembali ke halaman utama`,
+        );
+      }
+    } catch {
+      setError("Terjadi kesalahan. Coba lagi.");
+      console.error(error);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
   return (
     <div className="flex flex-col items-center md:flex-row gap-2 justify-center">
@@ -58,13 +86,13 @@ export function LoginContent() {
           <form onSubmit={handleSubmit} className="flex flex-col gap-2">
             <div className="flex flex-col">
               <label className="text-[#FFA6B5] text-base text-[21px]">
-                Username
+                Email
               </label>
               <input
-                type="text"
-                onChange={(e) => setUsername(e.target.value)}
+                type="email"
+                onChange={(e) => setEmail(e.target.value)}
                 className="bg-white text-[#FFA6B5] placeholder-[#FFA6B5]/50 w-full font-bold text-base md:text-[18px] px-3 py-2 rounded-[5px] border-2 border-[#FFA6B5] focus:outline-none focus:ring-2 focus:ring-[#FFA6B5]/40"
-                placeholder="Username"
+                placeholder="Email"
               />
             </div>
             <div className="flex flex-col">
@@ -119,8 +147,14 @@ export function LoginContent() {
                 {error}
               </p>
             )}
+            {success && (
+              <p className="text-green-500 text-sm font-bold text-center">
+                {success}
+              </p>
+            )}
             <button
               type="submit"
+              disabled={isSubmitting}
               className="text-[#ffff] text-[20px] font-bold  px-6 py-2 cursor-pointer bg-[#FFA6B5] rounded-[5px] border-4 border-[#ffff]"
             >
               Sign in
