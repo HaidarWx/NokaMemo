@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MemoCard } from "@/components/MemoCard";
 import { PictureCard } from "@/components/PictureCard";
 import { Calendar } from "@/components/Calendar";
@@ -9,14 +9,14 @@ import { AddMemo } from "@/components/AddMemo";
 import { DateOverlay } from "@/components/DateOverlay";
 import { TodoOverlay } from "./TodoOverlay";
 import { todoLists } from "@/data/todos";
-import { TodoList } from "@/data/todos";
-
+import { TodoTask } from "@/data/todos";
+import { createClient } from "@/lib/supabase/client";
 interface ImageData {
   alt: string;
   src: string;
 }
 interface ItemsTodo {
-  items: TodoList[];
+  items: TodoTask[];
   selectedIndex: number;
 }
 const ImageItem: ImageData[] = [
@@ -26,6 +26,24 @@ const ImageItem: ImageData[] = [
 
 export function HomeContent() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [userEmail, setUserEmail] = useState<string | null>(null);
+  useEffect(() => {
+    const supabase = createClient();
+
+    async function loadUser() {
+      const {
+        data: { user },
+        error,
+      } = await supabase.auth.getUser();
+
+      if (error) {
+        console.log("Gagal mengambil user, ", error.message);
+      }
+
+      setUserEmail(user?.email ?? null);
+    }
+    loadUser();
+  }, []);
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
       <MemoCard />
