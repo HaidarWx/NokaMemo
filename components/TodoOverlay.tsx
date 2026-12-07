@@ -11,9 +11,21 @@ interface Items {
 }
 export function TodoOverlay({ items, selectedIndex }: Items) {
   const date = items ? items[selectedIndex].date : "";
-  const taskList = items ? items[selectedIndex].tasks : [];
+  const [taskList, setTaskList] = useState<TodoTask[]>(
+    items[selectedIndex]?.tasks ?? [],
+  );
   const [isEditing, setIsEditing] = useState<boolean>(false);
-  const [isEditingTask, setIsEditingTask] = useState<boolean>(false);
+  const [selectedTask, setSelectedTask] = useState<TodoTask | null>(null);
+
+  const handleSaveTask = (taskId: TodoTask["id"], content: string) => {
+    setTaskList((currentTasks) =>
+      currentTasks.map((task) =>
+        task.id === taskId ? { ...task, content } : task,
+      ),
+    );
+
+    setSelectedTask(null);
+  };
   console.log(taskList);
   return (
     <div className="bg-[#FFA6B5] p-2 w-full md:max-w-4xl mx-auto shadow-lg rounded-[5px]">
@@ -61,7 +73,7 @@ export function TodoOverlay({ items, selectedIndex }: Items) {
                           <AiFillDelete className="text-[#FFA6B5]" />
                         </div>
                         <div
-                          onClick={() => setIsEditingTask(true)}
+                          onClick={() => setSelectedTask(tasks)}
                           className="cursor-pointer border-4 border-[#FFA6B5] px-2 rounded-[5px] select-none"
                         >
                           <TbEditFilled className="text-[#FFA6B5]" />
@@ -69,12 +81,18 @@ export function TodoOverlay({ items, selectedIndex }: Items) {
                       </div>
                     )}
                   </div>
-                  {isEditingTask && (
+                  {selectedTask?.id === tasks.id && (
                     <div
-                      onClick={() => setIsEditingTask(false)}
+                      onClick={() => setSelectedTask(null)}
                       className={`flex fixed inset-0 z-50 items-center justify-center backdrop-blur-xs bg-[#ffffff3d]`}
                     >
-                      <TaskOverlay taskList={taskList} />
+                      {selectedTask && (
+                        <TaskOverlay
+                          key={selectedTask.id}
+                          task={selectedTask}
+                          onSave={handleSaveTask}
+                        />
+                      )}
                     </div>
                   )}
                 </div>
