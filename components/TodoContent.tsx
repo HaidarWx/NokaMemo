@@ -3,18 +3,36 @@ import { TodoListCard } from "./TodoListCard";
 import { TodoDay } from "@/data/todos";
 import { TodoOverlay } from "./TodoOverlay";
 import { useState } from "react";
+import { TodoTask } from "@/data/todos";
 interface TodoListCardProps {
   todoList: TodoDay[];
 }
 import { TbEditFilled } from "react-icons/tb";
 import { AiFillDelete } from "react-icons/ai";
 export function TodoContent({ todoList }: TodoListCardProps) {
+  const [days, setDays] = useState<TodoDay[]>(todoList);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const handleSaveTask = (taskId: TodoTask["id"], content: string) => {
+    if (selectedIndex === null) return;
+
+    setDays((currentDays) =>
+      currentDays.map((day, index) =>
+        index !== selectedIndex
+          ? day
+          : {
+              ...day,
+              tasks: day.tasks.map((task) =>
+                task.id === taskId ? { ...task, content } : task,
+              ),
+            },
+      ),
+    );
+  };
   console.log(todoList);
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6  mx-auto px-4 py-4">
-        {todoList.map((e, i) => (
+        {days.map((e, i) => (
           <div
             className="flex flex-col justify-center"
             key={i}
@@ -34,7 +52,11 @@ export function TodoContent({ todoList }: TodoListCardProps) {
               onClick={(e) => e.stopPropagation()}
               className="w-full md:w-fit"
             >
-              <TodoOverlay items={todoList} selectedIndex={selectedIndex} />
+              <TodoOverlay
+                items={days}
+                selectedIndex={selectedIndex}
+                taskList={days[selectedIndex].tasks}
+              />
             </div>
           </div>
         )}
