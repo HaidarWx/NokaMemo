@@ -6,14 +6,13 @@ import { TbEditFilled } from "react-icons/tb";
 import { AiFillDelete } from "react-icons/ai";
 import { TaskOverlay } from "./TaskOverlay";
 interface Items {
-  items: TodoDay[];
+  day: TodoDay;
   selectedIndex: number;
-
   taskList: TodoTask[];
+  onSave: (taskId: TodoTask["id"], content: string) => void;
 }
-export function TodoOverlay({ items, selectedIndex, taskList }: Items) {
-  const date = items ? items[selectedIndex].date : "";
-
+export function TodoOverlay({ day, selectedIndex, taskList, onSave }: Items) {
+  const date = day.date;
   const [isEditing, setIsEditing] = useState<boolean>(false);
   const [selectedTask, setSelectedTask] = useState<TodoTask | null>(null);
 

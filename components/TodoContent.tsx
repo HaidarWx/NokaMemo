@@ -10,8 +10,8 @@ interface TodoListCardProps {
 import { TbEditFilled } from "react-icons/tb";
 import { AiFillDelete } from "react-icons/ai";
 export function TodoContent({ todoList }: TodoListCardProps) {
-  const [days, setDays] = useState<TodoDay[]>(todoList);
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [days, setDays] = useState<TodoDay[]>(todoList); //Object semua todoLists dalam 1 hari
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null); //index 1 card TodoListCard yg diklik user
   const handleSaveTask = (taskId: TodoTask["id"], content: string) => {
     if (selectedIndex === null) return;
 
@@ -53,9 +53,10 @@ export function TodoContent({ todoList }: TodoListCardProps) {
               className="w-full md:w-fit"
             >
               <TodoOverlay
-                items={days}
+                day={days[selectedIndex]}
                 selectedIndex={selectedIndex}
                 taskList={days[selectedIndex].tasks}
+                onSave={handleSaveTask}
               />
             </div>
           </div>
