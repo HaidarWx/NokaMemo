@@ -2,8 +2,9 @@
 import { TodoListCard } from "./TodoListCard";
 import { TodoDay } from "@/data/todos";
 import { TodoOverlay } from "./TodoOverlay";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { TodoTask } from "@/data/todos";
+import { createClient } from "@/lib/supabase/client";
 interface TodoListCardProps {
   todoList: TodoDay[];
 }
@@ -11,8 +12,50 @@ import { TbEditFilled } from "react-icons/tb";
 import { AiFillDelete } from "react-icons/ai";
 export function TodoContent({ todoList }: TodoListCardProps) {
   const [days, setDays] = useState<TodoDay[]>(todoList); //Object semua todoLists dalam 1 hari
+
+  useEffect(() => {
+    async function loadTodoDays() {
+      const supabase = createClient();
+
+      const { data, error } = await supabase
+        .from("todo_days")
+        .select(
+          `
+        id,
+        date,
+        todo_tasks (
+          id,
+          todo_day_id,
+          content,
+          is_done
+        )
+      `,
+        )
+        .order("date");
+
+      if (error) {
+        console.error("Gagal mengambil todo:", error.message);
+        return;
+      }
+
+      console.log(data);
+    }
+
+    void loadTodoDays();
+  }, []);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null); //index 1 card TodoListCard yg diklik user
-  const handleSaveTask = (taskId: TodoTask["id"], content: string) => {
+  const handleSaveTask = async (taskId: TodoTask["id"], content: string) => {
+    const supabase = createClient();
+
+    const { error } = await supabase
+      .from("todo_tasks")
+      .update({ content })
+      .eq("id", taskId);
+
+    if (error) {
+      console.error("Gagal save tugas", error.message);
+      return;
+    }
     if (selectedIndex === null) return;
 
     setDays((currentDays) =>
@@ -28,6 +71,7 @@ export function TodoContent({ todoList }: TodoListCardProps) {
       ),
     );
   };
+
   console.log(todoList);
   return (
     <>
