@@ -10,6 +10,7 @@ interface TodoListCardProps {
 }
 import { TbEditFilled } from "react-icons/tb";
 import { AiFillDelete } from "react-icons/ai";
+
 export function TodoContent({ todoList }: TodoListCardProps) {
   const [days, setDays] = useState<TodoDay[]>(todoList); //Object semua todoLists dalam 1 hari
 
@@ -38,7 +39,17 @@ export function TodoContent({ todoList }: TodoListCardProps) {
         return;
       }
 
-      console.log(data);
+      const formattedDays: TodoDay[] = (data ?? []).map((day) => ({
+        id: day.id,
+        date: day.date,
+        tasks: (day.todo_tasks ?? []).map((task) => ({
+          id: task.id,
+          content: task.content,
+          isDone: task.is_done,
+        })),
+      }));
+      setDays(formattedDays);
+      console.log(formattedDays);
     }
 
     void loadTodoDays();
