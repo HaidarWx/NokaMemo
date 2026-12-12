@@ -25,7 +25,7 @@ export function TodoOverlay({ day, selectedIndex, taskList, onSave }: Items) {
             {/* Header Status dan Tanggal */}
             <div className="bg-[#FDEDED] w-full flex items-center justify-center p-2 rounded-[5px]">
               <h1 className="text-[16px] md:text-[30px] font-bold text-[#FFA6B5]">
-                <span>{date}</span> - 3 from 3 task already done's
+                <span>{date}</span> - 3 from 3 task already dones
               </h1>
             </div>
             <div className="bg-[#FDEDED] w-full flex flex-col p-4 h-70 justify-between">
