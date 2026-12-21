@@ -30,7 +30,7 @@ export function TodoContent({ todoList }: TodoListCardProps) {
           content,
           is_done
         )
-      `,
+      `
         )
         .order("date");
 
@@ -76,17 +76,17 @@ export function TodoContent({ todoList }: TodoListCardProps) {
           : {
               ...day,
               tasks: day.tasks.map((task) =>
-                task.id === taskId ? { ...task, content } : task,
+                task.id === taskId ? { ...task, content } : task
               ),
-            },
-      ),
+            }
+      )
     );
   };
 
   console.log(todoList);
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6  mx-auto px-4 py-4">
+      <div className="mx-auto grid grid-cols-1 gap-6 px-4 py-4 md:grid-cols-3">
         {days.map((e, i) => (
           <div
             className="flex flex-col justify-center"
@@ -100,7 +100,7 @@ export function TodoContent({ todoList }: TodoListCardProps) {
       <div>
         {selectedIndex !== null && (
           <div
-            className={`flex fixed inset-0 z-50 items-center justify-center backdrop-blur-xs bg-[#ffffff3d]`}
+            className={`fixed inset-0 z-50 flex items-center justify-center bg-[#ffffff3d] backdrop-blur-xs`}
             onClick={() => setSelectedIndex(null)}
           >
             <div

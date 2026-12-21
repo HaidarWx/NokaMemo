@@ -20,17 +20,17 @@ export function TodoOverlay({ day, selectedIndex, taskList, onSave }: Items) {
     <>
       {" "}
       <div>
-        <div className="bg-[#FFA6B5] p-2 w-full md:max-w-4xl mx-auto shadow-lg rounded-[5px]">
-          <div className="flex flex-col gap-2 w-full">
+        <div className="mx-auto w-full rounded-[5px] bg-[#FFA6B5] p-2 shadow-lg md:max-w-4xl">
+          <div className="flex w-full flex-col gap-2">
             {/* Header Status dan Tanggal */}
-            <div className="bg-[#FDEDED] w-full flex items-center justify-center p-2 rounded-[5px]">
-              <h1 className="text-[16px] md:text-[30px] font-bold text-[#FFA6B5]">
+            <div className="flex w-full items-center justify-center rounded-[5px] bg-[#FDEDED] p-2">
+              <h1 className="text-[16px] font-bold text-[#FFA6B5] md:text-[30px]">
                 <span>{date}</span> - 3 from 3 task already dones
               </h1>
             </div>
-            <div className="bg-[#FDEDED] w-full flex flex-col p-4 h-70 justify-between">
+            <div className="flex h-70 w-full flex-col justify-between bg-[#FDEDED] p-4">
               {/* Todo List */}
-              <div className="flex flex-col gap-1 flex-wrap max-h-72 overflow-y-auto pr-2">
+              <div className="flex max-h-72 flex-col flex-wrap gap-1 overflow-y-auto pr-2">
                 {taskList &&
                   taskList.map((tasks) => (
                     <div key={tasks.content}>
@@ -38,10 +38,10 @@ export function TodoOverlay({ day, selectedIndex, taskList, onSave }: Items) {
                         <label className="relative flex items-center gap-1 select-none">
                           <input
                             type="checkbox"
-                            className="peer shrink-0 appearance-none size-5 border-2 border-[#FFA6B5] rounded-sm bg-white checked:bg-[#FFA6B5] transition-colors cursor-pointer"
+                            className="peer size-5 shrink-0 cursor-pointer appearance-none rounded-sm border-2 border-[#FFA6B5] bg-white transition-colors checked:bg-[#FFA6B5]"
                           />
                           <svg
-                            className="pointer-events-none absolute left-0.75 items-center  size-3.5 text-[#ffffff] opacity-0 peer-checked:opacity-100 transition-opacity"
+                            className="pointer-events-none absolute left-0.75 size-3.5 items-center text-[#ffffff] opacity-0 transition-opacity peer-checked:opacity-100"
                             viewBox="0 0 14 14"
                             fill="none"
                           >
@@ -54,19 +54,19 @@ export function TodoOverlay({ day, selectedIndex, taskList, onSave }: Items) {
                             />
                           </svg>
 
-                          <span className="peer-checked:line-through text-[20px] text-[#FFA6B5] font-bold cursor-pointer">
+                          <span className="cursor-pointer text-[20px] font-bold text-[#FFA6B5] peer-checked:line-through">
                             {tasks.content}
                           </span>
                         </label>
                         {/* Delete and Edit Button */}
                         {isEditing && (
-                          <div className="flex gap-1 justify-center items-center">
-                            <div className="cursor-pointer border-4 border-[#FFA6B5] px-2 rounded-[5px] select-none">
+                          <div className="flex items-center justify-center gap-1">
+                            <div className="cursor-pointer rounded-[5px] border-4 border-[#FFA6B5] px-2 select-none">
                               <AiFillDelete className="text-[#FFA6B5]" />
                             </div>
                             <div
                               onClick={() => setSelectedTask(tasks)}
-                              className="cursor-pointer border-4 border-[#FFA6B5] px-2 rounded-[5px] select-none"
+                              className="cursor-pointer rounded-[5px] border-4 border-[#FFA6B5] px-2 select-none"
                             >
                               <TbEditFilled className="text-[#FFA6B5]" />
                             </div>
@@ -76,7 +76,7 @@ export function TodoOverlay({ day, selectedIndex, taskList, onSave }: Items) {
                       {selectedTask?.id === tasks.id && (
                         <div
                           onClick={() => setSelectedTask(null)}
-                          className={`flex fixed inset-0 z-50 items-center justify-center backdrop-blur-xs bg-[#ffffff3d]`}
+                          className={`fixed inset-0 z-50 flex items-center justify-center bg-[#ffffff3d] backdrop-blur-xs`}
                         >
                           {selectedTask && (
                             <TaskOverlay
@@ -101,7 +101,7 @@ export function TodoOverlay({ day, selectedIndex, taskList, onSave }: Items) {
                   }
                   setIsEditing((prev) => !prev);
                 }}
-                className="text-[#ffff] text-[20px] font-bold self-end px-6 py-2 cursor-pointer bg-[#FFA6B5] rounded-[5px] border-4 border-[#ffff]"
+                className="cursor-pointer self-end rounded-[5px] border-4 border-[#ffff] bg-[#FFA6B5] px-6 py-2 text-[20px] font-bold text-[#ffff]"
               >
                 {isEditing ? "Save" : "Edit"}
               </button>

@@ -21,7 +21,7 @@ export const todoLists: TodoDay[] = [
       },
       {
         id: 2,
-        content: "Lanjut Project NokaMemo",
+        content: "Lanjut Project NokaMemossss",
         isDone: false,
       },
     ],
