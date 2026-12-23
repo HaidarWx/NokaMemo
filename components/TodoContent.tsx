@@ -33,7 +33,7 @@ export function TodoContent({ todoList }: TodoListCardProps) {
       `
         )
         .order("date");
-
+      console.log(data);
       if (error) {
         console.error("Gagal mengambil todo:", error.message);
         return;

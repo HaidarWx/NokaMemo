@@ -84,7 +84,7 @@ export function Calendar() {
       <div className="grid grid-cols-7 gap-1 justify-center">
         {/* Date Cards */}
         {calendarDays.map((e, i) => {
-          console.log(calendarDays);
+      
           return (
             <div className="relative inline-block" key={i}>
               <div
