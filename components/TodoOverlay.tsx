@@ -10,8 +10,15 @@ interface Items {
   selectedIndex: number;
   taskList: TodoTask[];
   onSave: (taskId: TodoTask["id"], content: string) => void;
+  onToggleTask: (taskId: TodoTask["id"], isDone: boolean) => void;
 }
-export function TodoOverlay({ day, selectedIndex, taskList, onSave }: Items) {
+export function TodoOverlay({
+  day,
+  selectedIndex,
+  taskList,
+  onSave,
+  onToggleTask,
+}: Items) {
   const date = day.date;
   const [isEditing, setIsEditing] = useState<boolean>(false);
   const [selectedTask, setSelectedTask] = useState<TodoTask | null>(null);
@@ -38,6 +45,13 @@ export function TodoOverlay({ day, selectedIndex, taskList, onSave }: Items) {
                         <label className="relative flex items-center gap-1 select-none">
                           <input
                             type="checkbox"
+                            checked={tasks.isDone}
+                            onChange={(event) => {
+                              onToggleTask(
+                                tasks.id,
+                                event.currentTarget.checked
+                              );
+                            }}
                             className="peer size-5 shrink-0 cursor-pointer appearance-none rounded-sm border-2 border-[#FFA6B5] bg-white transition-colors checked:bg-[#FFA6B5]"
                           />
                           <svg

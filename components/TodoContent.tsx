@@ -82,7 +82,28 @@ export function TodoContent({ todoList }: TodoListCardProps) {
       )
     );
   };
+  const handleToggleTask = async (taskId: TodoTask["id"], isDone: boolean) => {
+    const supabase = createClient();
 
+    const { error } = await supabase
+      .from("todo_tasks")
+      .update({ is_done: isDone })
+      .eq("id", taskId);
+
+    if (error) {
+      console.error("Gagal mengubah status tugas:", error.message);
+      return;
+    }
+
+    setDays((currentDays) =>
+      currentDays.map((day) => ({
+        ...day,
+        tasks: day.tasks.map((task) =>
+          task.id === taskId ? { ...task, isDone } : task
+        ),
+      }))
+    );
+  };
   console.log(todoList);
   return (
     <>
@@ -112,6 +133,7 @@ export function TodoContent({ todoList }: TodoListCardProps) {
                 selectedIndex={selectedIndex}
                 taskList={days[selectedIndex].tasks}
                 onSave={handleSaveTask}
+                onToggleTask={handleToggleTask}
               />
             </div>
           </div>
