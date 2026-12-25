@@ -6,29 +6,31 @@ interface TodoListCardProps {
 
 export function TodoListCard({ todoList }: TodoListCardProps) {
   if (todoList.tasks.length === 0) return;
-  console.log(todoList);
+  console.log(todoList.tasks);
   return (
-    <div className="bg-[#FFA6B5] h-full rounded-[5px] cursor-pointer">
+    <div className="h-full cursor-pointer rounded-[5px] bg-[#FFA6B5]">
       {/* Head */}
-      <div className="bg-[#FDEDED] m-1 p-2 flex justify-between items-center rounded-[5px]">
-        <h1 className="text-[#FFA6B5] text-[20px] font-bold">Daily Task</h1>
-        <span className="text-[#FFA6B5] text-[14px] font-bold">
+      <div className="m-1 flex items-center justify-between rounded-[5px] bg-[#FDEDED] p-2">
+        <h1 className="text-[20px] font-bold text-[#FFA6B5]">Daily Task</h1>
+        <span className="text-[14px] font-bold text-[#FFA6B5]">
           {todoList.date}
         </span>
       </div>
       {/* Content */}
-      <div className="bg-[#FDEDED] m-1 p-2 gap-2 flex justify-between rounded-[5px] flex-col relative">
-        {todoList.tasks.map((e, i) => (
+      <div className="relative m-1 flex flex-col justify-between gap-2 rounded-[5px] bg-[#FDEDED] p-2">
+        {todoList.tasks.map((tasks, i) => (
           <label
-            className="relative flex items-center gap-1 cursor-pointer"
+            className="relative flex cursor-pointer items-center gap-1"
             key={i}
           >
             <input
               type="checkbox"
-              className="peer shrink-0 focus:outline-none appearance-none size-5 border-2 border-[#FFA6B5] rounded-sm bg-white cursor-pointer"
+              checked={tasks.isDone}
+              readOnly
+              className="peer pointer-events-none size-5 shrink-0 appearance-none rounded-sm border-2 border-[#FFA6B5] bg-white checked:bg-[#FFA6B5]"
             />
             <svg
-              className="pointer-events-none absolute left-0.75 items-center cursor-pointer  size-3.5 text-[#ffffff] opacity-0 "
+              className="pointer-events-none absolute left-0.75 size-3.5 items-center text-[#ffffff] opacity-0 transition-opacity peer-checked:opacity-100"
               viewBox="0 0 14 14"
               fill="none"
             >
@@ -41,8 +43,8 @@ export function TodoListCard({ todoList }: TodoListCardProps) {
               />
             </svg>
 
-            <span className=" text-[16px] text-[#FFA6B5] font-bold cursor-pointer">
-              {e.content}
+            <span className="cursor-pointer text-[16px] font-bold text-[#FFA6B5]">
+              {tasks.content}
             </span>
           </label>
         ))}

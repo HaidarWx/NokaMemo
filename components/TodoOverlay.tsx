@@ -22,7 +22,7 @@ export function TodoOverlay({
   const date = day.date;
   const [isEditing, setIsEditing] = useState<boolean>(false);
   const [selectedTask, setSelectedTask] = useState<TodoTask | null>(null);
-
+  console.log(taskList);
   return (
     <>
       {" "}
@@ -32,7 +32,8 @@ export function TodoOverlay({
             {/* Header Status dan Tanggal */}
             <div className="flex w-full items-center justify-center rounded-[5px] bg-[#FDEDED] p-2">
               <h1 className="text-[16px] font-bold text-[#FFA6B5] md:text-[30px]">
-                <span>{date}</span> - 3 from 3 task already dones
+                <span>{date}</span> - {taskList.filter((t) => t.isDone).length}{" "}
+                from {taskList.length} task already done
               </h1>
             </div>
             <div className="flex h-70 w-full flex-col justify-between bg-[#FDEDED] p-4">
