@@ -104,7 +104,34 @@ export function TodoContent({ todoList }: TodoListCardProps) {
       }))
     );
   };
-  console.log(todoList);
+  const handleDeleteTask = async (taskId: TodoTask["id"]) => {
+    const supabase = createClient();
+    const { error } = await supabase
+      .from("todo_tasks")
+      .delete()
+      .eq("id", taskId);
+    if (error) {
+      console.error("Gagal menghapus tugas:", error.message);
+      return;
+    }
+    setDays((currentDays) =>
+      currentDays.map((day) => ({
+        ...day,
+        tasks: day.tasks.filter((task) => task.id !== taskId),
+      }))
+    );
+  };
+  const handleAddTask = async (dayId: TodoDay["id"], content: string) => {
+    const supabase = createClient();
+    const { data, error } = await supabase
+      .from("todo_tasks")
+      .insert({ todo_day_id: dayId, content: content });
+    if (error) {
+      console.error("Gagal menambahkan tugas:", error.message);
+      return;
+    }
+  };
+
   return (
     <>
       <div className="mx-auto grid grid-cols-1 gap-6 px-4 py-4 md:grid-cols-3">
@@ -134,6 +161,8 @@ export function TodoContent({ todoList }: TodoListCardProps) {
                 taskList={days[selectedIndex].tasks}
                 onSave={handleSaveTask}
                 onToggleTask={handleToggleTask}
+                onDeleteTask={handleDeleteTask}
+                onAddTask={handleAddTask}
               />
             </div>
           </div>

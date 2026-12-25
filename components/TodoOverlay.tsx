@@ -11,6 +11,8 @@ interface Items {
   taskList: TodoTask[];
   onSave: (taskId: TodoTask["id"], content: string) => void;
   onToggleTask: (taskId: TodoTask["id"], isDone: boolean) => void;
+  onDeleteTask: (taskId: TodoTask["id"]) => void;
+  onAddTask: (dayId: TodoDay["id"], content: string) => void;
 }
 export function TodoOverlay({
   day,
@@ -18,10 +20,12 @@ export function TodoOverlay({
   taskList,
   onSave,
   onToggleTask,
+  onDeleteTask,
 }: Items) {
   const date = day.date;
   const [isEditing, setIsEditing] = useState<boolean>(false);
   const [selectedTask, setSelectedTask] = useState<TodoTask | null>(null);
+  const [willDelete, setWillDelete] = useState<TodoTask | null>(null);
   console.log(taskList);
   return (
     <>
@@ -76,9 +80,15 @@ export function TodoOverlay({
                         {/* Delete and Edit Button */}
                         {isEditing && (
                           <div className="flex items-center justify-center gap-1">
-                            <div className="cursor-pointer rounded-[5px] border-4 border-[#FFA6B5] px-2 select-none">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setWillDelete(tasks);
+                              }}
+                              className="cursor-pointer rounded-[5px] border-4 border-[#FFA6B5] px-2 select-none"
+                            >
                               <AiFillDelete className="text-[#FFA6B5]" />
-                            </div>
+                            </button>
                             <div
                               onClick={() => setSelectedTask(tasks)}
                               className="cursor-pointer rounded-[5px] border-4 border-[#FFA6B5] px-2 select-none"
@@ -88,6 +98,36 @@ export function TodoOverlay({
                           </div>
                         )}
                       </div>
+                      {willDelete && (
+                        <div
+                          className={`fixed inset-0 z-50 flex items-center justify-center bg-[#ffffff3d] backdrop-blur-xs`}
+                        >
+                          <div>
+                            <div className="flex flex-col items-center justify-center gap-4 rounded-[5px] bg-[#FFA6B5] p-4">
+                              <h1 className="text-[20px] font-bold text-[#ffff]">
+                                Are you sure you want to delete this task?
+                              </h1>
+                              <div className="flex gap-4">
+                                <button
+                                  onClick={() => {
+                                    onDeleteTask(willDelete.id);
+                                    setWillDelete(null);
+                                  }}
+                                  className="cursor-pointer rounded-[5px] border-4 border-[#ffff] bg-[#ffff] px-6 py-2 text-[20px] font-bold text-[#FFA6B5]"
+                                >
+                                  sure
+                                </button>
+                                <button
+                                  onClick={() => setWillDelete(null)}
+                                  className="cursor-pointer rounded-[5px] border-4 border-[#ffff] bg-[#ffff] px-6 py-2 text-[20px] font-bold text-[#FFA6B5]"
+                                >
+                                  cancel
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      )}
                       {selectedTask?.id === tasks.id && (
                         <div
                           onClick={() => setSelectedTask(null)}
