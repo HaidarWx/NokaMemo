@@ -14,7 +14,7 @@ interface Items {
   onSave: (taskId: TodoTask["id"], content: string) => void;
   onToggleTask: (taskId: TodoTask["id"], isDone: boolean) => void;
   onDeleteTask: (taskId: TodoTask["id"]) => void;
-  onAddTask: (dayId: TodoDay["id"], content: string) => void;
+  onAddTask: (dayId: TodoDay["id"], content: string) => Promise<string | null>;
 }
 export function TodoOverlay({
   day,
@@ -30,6 +30,7 @@ export function TodoOverlay({
   const [selectedTask, setSelectedTask] = useState<TodoTask | null>(null);
   const [isAddTask, setIsAddTask] = useState<boolean>(false);
   const [willDelete, setWillDelete] = useState<TodoTask | null>(null);
+  const [addTaskError, setAddTaskError] = useState<string | null>(null);
   console.log(day);
   return (
     <>
@@ -165,8 +166,15 @@ export function TodoOverlay({
                     <AddTaskOverlay
                       key={day.tasks.length}
                       dayId={day.id}
-                      onAddTask={(taskId, content) => {
-                        onAddTask(taskId, content);
+                      error={addTaskError}
+                      onAddTask={async (taskId, content) => {
+                        const error = await onAddTask(taskId, content);
+
+                        if (error) {
+                          setAddTaskError(error);
+                          return;
+                        }
+                        setAddTaskError(null);
                         setIsAddTask(false);
                       }}
                     />

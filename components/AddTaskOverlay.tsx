@@ -7,8 +7,9 @@ import { TodoTask } from "@/data/todos";
 interface Props {
   dayId: TodoTask["id"];
   onAddTask: (taskId: TodoTask["id"], content: string) => void;
+  error: string | null;
 }
-export function AddTaskOverlay({ dayId, onAddTask }: Props) {
+export function AddTaskOverlay({ dayId, onAddTask, error }: Props) {
   const [content, setContent] = useState("");
   console.log(dayId);
   return (
@@ -23,15 +24,29 @@ export function AddTaskOverlay({ dayId, onAddTask }: Props) {
             />
           </div>
           {/* Delete and Edit Button */}
-          <div className="flex items-center justify-end gap-1 bg-[#FDEDED] p-2">
-            <div className="cursor-pointer rounded-[5px] border-4 border-[#FFA6B5] px-2 select-none">
-              <AiFillDelete className="text-[#FFA6B5]" />
-            </div>
-            <div
-              onClick={() => onAddTask(dayId, content)}
-              className="cursor-pointer rounded-[5px] border-4 border-[#FFA6B5] px-2 select-none"
-            >
-              <TbEditFilled className="text-[#FFA6B5]" />
+
+          <div className="flex justify-between bg-[#FDEDED] p-2">
+            {
+              <div className="flex rounded-[2px] px-4 py-1">
+                {" "}
+                <p
+                  className={`text-[20px] font-bold text-[#${error ? "FF0000" : "FFA6B5"}]`}
+                >
+                  {error ? error : "I'll always be me"}
+                </p>
+              </div>
+            }
+
+            <div className="flex items-center justify-end gap-1 bg-[#FDEDED]">
+              <div className="cursor-pointer rounded-[5px] border-4 border-[#FFA6B5] px-2 select-none">
+                <AiFillDelete className="text-[#FFA6B5]" />
+              </div>
+              <div
+                onClick={() => onAddTask(dayId, content)}
+                className="cursor-pointer rounded-[5px] border-4 border-[#FFA6B5] px-2 select-none"
+              >
+                <TbEditFilled className="text-[#FFA6B5]" />
+              </div>
             </div>
           </div>
         </div>

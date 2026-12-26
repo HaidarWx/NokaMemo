@@ -122,7 +122,7 @@ export function TodoContent({ todoList }: TodoListCardProps) {
     );
   };
   const handleAddTask = async (dayId: TodoDay["id"], content: string) => {
-    if (!content.trim()) return;
+    if (!content.trim()) return "Tugas tidak boleh kosong";
 
     const supabase = createClient();
 
@@ -137,8 +137,7 @@ export function TodoContent({ todoList }: TodoListCardProps) {
       .single();
 
     if (error) {
-      console.error("Gagal menambahkan tugas:", error.message);
-      return;
+      return error.message;
     }
 
     const newTask: TodoTask = {
@@ -152,6 +151,7 @@ export function TodoContent({ todoList }: TodoListCardProps) {
         day.id === dayId ? { ...day, tasks: [...day.tasks, newTask] } : day
       )
     );
+    return null;
   };
 
   return (
