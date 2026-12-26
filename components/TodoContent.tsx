@@ -122,14 +122,36 @@ export function TodoContent({ todoList }: TodoListCardProps) {
     );
   };
   const handleAddTask = async (dayId: TodoDay["id"], content: string) => {
+    if (!content.trim()) return;
+
     const supabase = createClient();
+
     const { data, error } = await supabase
       .from("todo_tasks")
-      .insert({ todo_day_id: dayId, content: content });
+      .insert({
+        todo_day_id: dayId,
+        content: content.trim(),
+        is_done: false,
+      })
+      .select("id, content, is_done")
+      .single();
+
     if (error) {
       console.error("Gagal menambahkan tugas:", error.message);
       return;
     }
+
+    const newTask: TodoTask = {
+      id: data.id,
+      content: data.content,
+      isDone: data.is_done,
+    };
+
+    setDays((currentDays) =>
+      currentDays.map((day) =>
+        day.id === dayId ? { ...day, tasks: [...day.tasks, newTask] } : day
+      )
+    );
   };
 
   return (

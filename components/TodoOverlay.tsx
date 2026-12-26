@@ -5,6 +5,8 @@ import { TodoTask } from "@/data/todos";
 import { TbEditFilled } from "react-icons/tb";
 import { AiFillDelete } from "react-icons/ai";
 import { TaskOverlay } from "./TaskOverlay";
+import { AddTaskOverlay } from "./AddTaskOverlay";
+import { FaRegSquarePlus } from "react-icons/fa6";
 interface Items {
   day: TodoDay;
   selectedIndex: number;
@@ -21,12 +23,14 @@ export function TodoOverlay({
   onSave,
   onToggleTask,
   onDeleteTask,
+  onAddTask,
 }: Items) {
   const date = day.date;
   const [isEditing, setIsEditing] = useState<boolean>(false);
   const [selectedTask, setSelectedTask] = useState<TodoTask | null>(null);
+  const [isAddTask, setIsAddTask] = useState<boolean>(false);
   const [willDelete, setWillDelete] = useState<TodoTask | null>(null);
-  console.log(taskList);
+  console.log(day);
   return (
     <>
       {" "}
@@ -147,6 +151,27 @@ export function TodoOverlay({
                       )}
                     </div>
                   ))}
+                {isEditing && (
+                  <FaRegSquarePlus
+                    onClick={() => setIsAddTask(true)}
+                    className="m-0 flex cursor-pointer p-0 text-[24px] font-bold text-[#FFA6B5]"
+                  />
+                )}
+                {isAddTask && (
+                  <div
+                    onClick={() => setIsAddTask(false)}
+                    className={`fixed inset-0 z-50 flex items-center justify-center bg-[#ffffff3d] backdrop-blur-xs`}
+                  >
+                    <AddTaskOverlay
+                      key={day.tasks.length}
+                      dayId={day.id}
+                      onAddTask={(taskId, content) => {
+                        onAddTask(taskId, content);
+                        setIsAddTask(false);
+                      }}
+                    />
+                  </div>
+                )}
               </div>
               {/* Button Edit */}
 
