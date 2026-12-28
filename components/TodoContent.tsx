@@ -4,6 +4,7 @@ import { TodoDay } from "@/data/todos";
 import { TodoOverlay } from "./TodoOverlay";
 import { useState, useEffect } from "react";
 import { TodoTask } from "@/data/todos";
+import { AddTodoDay } from "./AddTodoDay";
 import { createClient } from "@/lib/supabase/client";
 interface TodoListCardProps {
   todoList: TodoDay[];
@@ -153,7 +154,51 @@ export function TodoContent({ todoList }: TodoListCardProps) {
     );
     return null;
   };
+  const handleAddDay = async (date: string): Promise<string | null> => {
+    const supabase = createClient();
 
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
+
+    if (userError || !user) {
+      return "User Belum Login!";
+    }
+
+    const { data, error } = await supabase
+      .from("todo_days")
+      .insert({
+        date,
+        user_id: user.id,
+      })
+      .select("id, date")
+      .single();
+
+    if (error) {
+      return error.message;
+    }
+
+    const newDay: TodoDay = {
+      id: data.id,
+      date: data.date,
+      tasks: [],
+    };
+
+    setDays((currentDays) => [...currentDays, newDay]);
+    return null;
+  };
+  const handleAddToday = async () => {
+    const today = new Date();
+
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    const date = `${year}-${month}-${day}`;
+    console.log(date);
+    return await handleAddDay(date);
+  };
   return (
     <>
       <div className="mx-auto grid grid-cols-1 gap-6 px-4 py-4 md:grid-cols-3">
@@ -166,6 +211,7 @@ export function TodoContent({ todoList }: TodoListCardProps) {
             <TodoListCard todoList={e} />
           </div>
         ))}
+        <AddTodoDay onAddToday={handleAddToday} />
       </div>
       <div>
         {selectedIndex !== null && (

@@ -5,7 +5,6 @@ interface TodoListCardProps {
 }
 
 export function TodoListCard({ todoList }: TodoListCardProps) {
-  if (todoList.tasks.length === 0) return;
   console.log(todoList.tasks);
   return (
     <div className="h-full cursor-pointer rounded-[5px] bg-[#FFA6B5]">
