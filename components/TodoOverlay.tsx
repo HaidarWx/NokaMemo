@@ -15,6 +15,7 @@ interface Items {
   onToggleTask: (taskId: TodoTask["id"], isDone: boolean) => void;
   onDeleteTask: (taskId: TodoTask["id"]) => void;
   onAddTask: (dayId: TodoDay["id"], content: string) => Promise<string | null>;
+  onDeleteDay: (dayId: TodoDay["id"]) => void;
 }
 export function TodoOverlay({
   day,
@@ -24,12 +25,14 @@ export function TodoOverlay({
   onToggleTask,
   onDeleteTask,
   onAddTask,
+  onDeleteDay,
 }: Items) {
   const date = day.date;
   const [isEditing, setIsEditing] = useState<boolean>(false);
   const [selectedTask, setSelectedTask] = useState<TodoTask | null>(null);
   const [isAddTask, setIsAddTask] = useState<boolean>(false);
   const [willDelete, setWillDelete] = useState<TodoTask | null>(null);
+  const [willDeleteDay, setWillDeleteDay] = useState<TodoDay | null>(null);
   const [addTaskError, setAddTaskError] = useState<string | null>(null);
   console.log(day);
   return (
@@ -133,6 +136,7 @@ export function TodoOverlay({
                           </div>
                         </div>
                       )}
+
                       {selectedTask?.id === tasks.id && (
                         <div
                           onClick={() => setSelectedTask(null)}
@@ -182,17 +186,57 @@ export function TodoOverlay({
                 )}
               </div>
               {/* Button Edit */}
+              <div className="flex gap-2 self-end">
+                <button
+                  onClick={() => {
+                    setWillDeleteDay(day);
+                  }}
+                  className="cursor-pointer self-end rounded-[5px] border-4 border-[#ffff] bg-[#FFA6B5] px-6 py-2 text-[20px] font-bold text-[#ffff]"
+                >
+                  Delete
+                </button>
+                <button
+                  onClick={() => {
+                    if (isEditing) {
+                    }
+                    setIsEditing((prev) => !prev);
+                  }}
+                  className="cursor-pointer self-end rounded-[5px] border-4 border-[#ffff] bg-[#FFA6B5] px-6 py-2 text-[20px] font-bold text-[#ffff]"
+                >
+                  {isEditing ? "Save" : "Edit"}
+                </button>
+              </div>
 
-              <button
-                onClick={() => {
-                  if (isEditing) {
-                  }
-                  setIsEditing((prev) => !prev);
-                }}
-                className="cursor-pointer self-end rounded-[5px] border-4 border-[#ffff] bg-[#FFA6B5] px-6 py-2 text-[20px] font-bold text-[#ffff]"
-              >
-                {isEditing ? "Save" : "Edit"}
-              </button>
+              {willDeleteDay && (
+                <div
+                  className={`fixed inset-0 z-50 flex items-center justify-center bg-[#ffffff3d] backdrop-blur-xs`}
+                >
+                  <div>
+                    <div className="flex flex-col items-center justify-center gap-4 rounded-[5px] bg-[#FFA6B5] p-4">
+                      <h1 className="text-[20px] font-bold text-[#ffff]">
+                        Are you sure you want to delete this task?
+                      </h1>
+                      <div className="flex gap-4">
+                        <button
+                          onClick={() => {
+                            onDeleteDay(willDeleteDay?.id);
+                            setWillDeleteDay(null);
+                          }}
+                          className="cursor-pointer rounded-[5px] border-4 border-[#ffff] bg-[#ffff] px-6 py-2 text-[20px] font-bold text-[#FFA6B5]"
+                        >
+                          sure
+                        </button>
+                        <button
+                          onClick={() => setWillDeleteDay(null)}
+                          className="cursor-pointer rounded-[5px] border-4 border-[#ffff] bg-[#ffff] px-6 py-2 text-[20px] font-bold text-[#FFA6B5]"
+                        >
+                          cancel
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>

@@ -122,6 +122,19 @@ export function TodoContent({ todoList }: TodoListCardProps) {
       }))
     );
   };
+
+  const handleDeleteDay = async (id: number) => {
+    const supabase = createClient();
+    const { error } = await supabase.from("todo_days").delete().eq("id", id);
+
+    if (error) {
+      console.error("Gagal Hapus Day", error.message);
+      return;
+    }
+    setDays((currentDays) => currentDays.filter((day) => day.id !== id));
+    setSelectedIndex(null);
+  };
+
   const handleAddTask = async (dayId: TodoDay["id"], content: string) => {
     if (!content.trim()) return "Tugas tidak boleh kosong";
 
@@ -199,6 +212,7 @@ export function TodoContent({ todoList }: TodoListCardProps) {
     console.log(date);
     return await handleAddDay(date);
   };
+  console.log(days);
   return (
     <>
       <div className="mx-auto grid grid-cols-1 gap-6 px-4 py-4 md:grid-cols-3">
@@ -231,6 +245,7 @@ export function TodoContent({ todoList }: TodoListCardProps) {
                 onToggleTask={handleToggleTask}
                 onDeleteTask={handleDeleteTask}
                 onAddTask={handleAddTask}
+                onDeleteDay={handleDeleteDay}
               />
             </div>
           </div>
