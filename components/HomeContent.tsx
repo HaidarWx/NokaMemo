@@ -8,7 +8,7 @@ import { TodoListCard } from "@/components/TodoListCard";
 import { AddMemo } from "@/components/AddMemo";
 import { DateOverlay } from "@/components/DateOverlay";
 import { TodoOverlay } from "./TodoOverlay";
-import { todoLists } from "@/data/todos";
+/* import { todoLists } from "@/data/todos"; */
 import { TodoTask } from "@/data/todos";
 import { createClient } from "@/lib/supabase/client";
 interface ImageData {
@@ -46,7 +46,7 @@ export function HomeContent() {
   }, []);
   console.log(userEmail);
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
       <MemoCard />
       <PictureCard ImageItem={ImageItem[1]} />
       <Calendar />
@@ -55,21 +55,21 @@ export function HomeContent() {
         onClick={() => setSelectedIndex(0)}
         className="flex flex-col justify-center"
       >
-        <TodoListCard todoList={todoLists[0]} />
+        {/*   <TodoListCard todoList={todoLists[0]} /> */}
       </div>
       <AddMemo />
       <DateOverlay />
       <div className="flex flex-col justify-center">
         {selectedIndex !== null && (
           <div
-            className={`flex fixed inset-0 z-50 items-center justify-center backdrop-blur-xs bg-[#ffffff3d]`}
+            className={`fixed inset-0 z-50 flex items-center justify-center bg-[#ffffff3d] backdrop-blur-xs`}
             onClick={() => setSelectedIndex(null)}
           >
             <div
               onClick={(e) => e.stopPropagation()}
               className="w-full md:w-fit"
             >
-            {/*   <TodoOverlay items={todoLists[0]} selectedIndex={selectedIndex} /> */}
+              {/*   <TodoOverlay items={todoLists[0]} selectedIndex={selectedIndex} /> */}
             </div>
           </div>
         )}

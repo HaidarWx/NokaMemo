@@ -5,14 +5,20 @@ interface TodoListCardProps {
 }
 
 export function TodoListCard({ todoList }: TodoListCardProps) {
-  console.log(todoList.tasks);
+  const formattedDate = new Intl.DateTimeFormat("id-ID", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(`${todoList.date}T00:00:00`));
+  console.log(todoList);
   return (
     <div className="h-full cursor-pointer rounded-[5px] bg-[#FFA6B5]">
       {/* Head */}
       <div className="m-1 flex items-center justify-between rounded-[5px] bg-[#FDEDED] p-2">
         <h1 className="text-[20px] font-bold text-[#FFA6B5]">Daily Task</h1>
         <span className="text-[14px] font-bold text-[#FFA6B5]">
-          {todoList.date}
+          {formattedDate}
         </span>
       </div>
       {/* Content */}

@@ -12,8 +12,8 @@ interface TodoListCardProps {
 import { TbEditFilled } from "react-icons/tb";
 import { AiFillDelete } from "react-icons/ai";
 
-export function TodoContent({ todoList }: TodoListCardProps) {
-  const [days, setDays] = useState<TodoDay[]>(todoList); //Object semua todoLists dalam 1 hari
+export function TodoContent() {
+  const [days, setDays] = useState<TodoDay[]>([]); //Object semua todoLists dalam 1 hari
 
   useEffect(() => {
     async function loadTodoDays() {
@@ -33,7 +33,7 @@ export function TodoContent({ todoList }: TodoListCardProps) {
         )
       `
         )
-        .order("date");
+        .order("date", { ascending: false });
       console.log(data);
       if (error) {
         console.error("Gagal mengambil todo:", error.message);
@@ -198,7 +198,9 @@ export function TodoContent({ todoList }: TodoListCardProps) {
       tasks: [],
     };
 
-    setDays((currentDays) => [...currentDays, newDay]);
+    setDays((currentDays) =>
+      [...currentDays, newDay].sort((a, b) => b.date.localeCompare(a.date))
+    );
     return null;
   };
   const handleAddToday = async () => {
