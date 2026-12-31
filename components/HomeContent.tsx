@@ -11,8 +11,11 @@ import { TodoOverlay } from "./TodoOverlay";
 /* import { todoLists } from "@/data/todos"; */
 import { TodoTask } from "@/data/todos";
 import { TodoDay } from "@/data/todos";
+import { LoadTodo } from "@/app/hooks/useTodos";
 import { createClient } from "@/lib/supabase/client";
 import { todo } from "node:test";
+import { useTodos } from "@/app/hooks/useTodos";
+
 interface ImageData {
   alt: string;
   src: string;
@@ -30,6 +33,14 @@ export function HomeContent() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [todoDay, setTodoDay] = useState<TodoDay[]>([]);
+  const {
+    days,
+    handleSaveTask,
+    handleToggleTask,
+    handleDeleteTask,
+    handleAddTask,
+    handleDeleteDay,
+  } = useTodos();
   useEffect(() => {
     const supabase = createClient();
 
@@ -45,31 +56,14 @@ export function HomeContent() {
 
       setUserEmail(user?.email ?? null);
     }
-    async function loadTodo() {
-      const { data, error } = await supabase
-        .from("todo_days")
-        .select(`id, date, todo_tasks (id, content, is_done)`)
-        .order("date", { ascending: false })
-        .limit(1);
+    /*  async function loadTodo() {
+      const formattedDays = await loadTodo();
 
-      if (error) {
-        console.log("Gagal mengambil todo, ", error.message);
-      }
-      const formattedDays: TodoDay[] = (data ?? []).map((day) => ({
-        id: day.id,
-        date: day.date,
-        tasks: (day.todo_tasks ?? []).map((task) => ({
-          id: task.id,
-          content: task.content,
-          isDone: task.is_done,
-        })),
-      }));
-
-      setTodoDay(formattedDays);
-    }
+      
+    } */
     loadUser();
-    loadTodo();
   }, []);
+
   console.log(userEmail);
   console.log(todoDay);
   return (
@@ -78,12 +72,16 @@ export function HomeContent() {
       <PictureCard ImageItem={ImageItem[1]} />
       <Calendar />
       <Quotes />
-      <div
-        onClick={() => setSelectedIndex(0)}
-        className="flex flex-col justify-center"
-      >
-        {todoDay.length > 0 && <TodoListCard todoList={todoDay[0]} />}
-      </div>
+
+      {days.length > 0 && (
+        <div
+          onClick={() => setSelectedIndex(0)}
+          className="flex flex-col justify-center"
+        >
+          <TodoListCard todoList={days[0]} />
+        </div>
+      )}
+
       <AddMemo />
       <DateOverlay />
       <div className="flex flex-col justify-center">
@@ -105,16 +103,25 @@ export function HomeContent() {
                     onClick={(e) => e.stopPropagation()}
                     className="w-full md:w-fit"
                   >
-                    {/*  <TodoOverlay
-                      day={todoDay[selectedIndex]}
-                      selectedIndex={selectedIndex}
-                      taskList={todoDay[selectedIndex].tasks}
-                      onSave={handleSaveTask}
-                      onToggleTask={handleToggleTask}
-                      onDeleteTask={handleDeleteTask}
-                      onAddTask={handleAddTask}
-                      onDeleteDay={handleDeleteDay}
-                    /> */}
+                    {selectedIndex !== null && days[selectedIndex] && (
+                      <div
+                        className="fixed inset-0 z-50 flex items-center justify-center"
+                        onClick={() => setSelectedIndex(null)}
+                      >
+                        <div onClick={(e) => e.stopPropagation()}>
+                          <TodoOverlay
+                            day={days[selectedIndex]}
+                            selectedIndex={selectedIndex}
+                            taskList={days[selectedIndex].tasks}
+                            onSave={handleSaveTask}
+                            onToggleTask={handleToggleTask}
+                            onDeleteTask={handleDeleteTask}
+                            onAddTask={handleAddTask}
+                            onDeleteDay={handleDeleteDay}
+                          />
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               )}
